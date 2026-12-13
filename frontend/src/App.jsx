@@ -4,18 +4,32 @@ import { Routes, Route } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import { api } from "./api/Client";
+import { useEffect } from "react";
+import Dashboard from "./pages/Dashboard";
+import GuestRoute from "./routes/GuestRoute";
+import ProtectedRoute from "./routes/ProtectedRoute";
 import ForgotPassword from "./pages/ForgotPassword";
 import TermsAndConditions from "./pages/TermsAndConditions";
 export default function App() {
+  useEffect(() => {
+    api("/health").then(console.log).catch(console.error);
+  }, []);
   return (
     <Routes>
-      <Route element={<Layout/>}>
-        <Route path="/" element={<Home/>}/>
-        <Route path="/login" element={<Login/>}/>
-        <Route path="/register" element={<Register/>}/>
-        <Route path="/forgot-password" element={<ForgotPassword/>}/>
-        <Route path="/terms-and-conditions" element={<TermsAndConditions/>}/>
-        <Route path="*" element={<NotFound/>}/>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+        </Route>
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

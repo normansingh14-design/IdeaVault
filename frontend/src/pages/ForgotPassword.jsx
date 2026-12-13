@@ -18,6 +18,11 @@ export default function ForgotPassword() {
     setSubmitted(Object.keys(nextErrors).length === 0);
   }
 
+  function handleChange(e) {
+    setEmail(e.target.value);
+    setSubmitted(false);
+  }
+
   return (
     <AuthCard
       title="Forgot your password?"
@@ -46,10 +51,7 @@ export default function ForgotPassword() {
           placeholder="you@example.com"
           autoComplete="email"
           value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            setSubmitted(false);
-          }}
+          onChange={handleChange}
           error={errors.email}
         />
         <Button type="submit" className="w-full">
