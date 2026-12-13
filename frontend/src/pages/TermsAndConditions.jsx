@@ -43,7 +43,6 @@ export default function TermsAndConditions() {
         <p className="mt-3 text-slate-600">
           Please read these terms carefully before using CampusHub.
         </p>
-
         <div className="mt-10 space-y-8">
           {sections.map((section) => (
             <section key={section.title}>
@@ -54,7 +53,6 @@ export default function TermsAndConditions() {
             </section>
           ))}
         </div>
-
         <p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500">
           Last updated: December 2026
         </p>
