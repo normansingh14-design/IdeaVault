@@ -10,10 +10,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 const links = [
   { label: "Features", href: "/#features" },
-
   { label: "How it works", href: "/#how" },
-
-  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -36,14 +33,15 @@ export default function Navbar() {
   }
 
   return (
-    <header
-      className="sticky top-0 z-20 border-b border-slate-200 bg-white/90
-
-backdrop-blur"
-    >
-      <Container className="flex h-16 items-center justify-between">
-        <Link to="/" className="text-xl font-bold text-brand-700">
-          CampusHub
+    <header className="sticky top-0 z-20 bg-brand-50/95 backdrop-blur">
+      <Container className="flex h-[90px] max-w-[1260px] items-center justify-between">
+        <Link to="/" className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-slate-900">
+          <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-brand-600 text-lg font-bold text-white">
+            I
+          </span>
+          <span>
+            Idea <span className="text-brand-600">Vault</span>
+          </span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {links.map((link) => (
@@ -80,12 +78,17 @@ backdrop-blur"
             </>
           ) : (
             <>
-              <Button as={Link} to="/login" variant="ghost">
+              <Button
+                as={Link}
+                to="/login"
+                variant="outline"
+                className="border-brand-100 bg-white px-6"
+              >
                 Log in
               </Button>
 
-              <Button as={Link} to="/register">
-                Get started
+              <Button as={Link} to="/register" className="px-6">
+                Sign up free
               </Button>
             </>
           )}
@@ -93,27 +96,24 @@ backdrop-blur"
 
         <button
           type="button"
-          className="min-h-11 rounded-lg px-4 font-semibold text-slate-700
-
-hover:bg-slate-100 md:hidden"
+          className="min-h-11 rounded-lg px-4 font-semibold text-slate-700 hover:bg-white md:hidden"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         >
           {open ? "Close" : "Menu"}
         </button>
       </Container>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white md:hidden">
+        <div className="border-t border-slate-200 bg-brand-50 md:hidden">
           <Container className="flex flex-col gap-1 py-3">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={closeMenu}
-                className="rounded-lg px-3 py-3 text-base text-slate-700
-
-hover:bg-slate-100"
+                className="rounded-lg px-3 py-3 text-base text-slate-700 hover:bg-white"
               >
                 {link.label}
               </a>
@@ -142,11 +142,22 @@ hover:bg-slate-100"
                   >
                     Students
                   </Button>
+                  {user.role === "admin" && (
+                    <Button
+                      as={Link}
+                      to="/admin/users"
+                      variant="outline"
+                      onClick={closeMenu}
+                    >
+                      Users
+                    </Button>
+                  )}
+                  <Button variant="outline" onClick={handleLogout}>
+                    Log out
+                  </Button>
                 </>
               ) : (
                 <>
-                  <Button onClick={handleLogout}>Log out</Button>
-
                   <Button
                     as={Link}
                     to="/login"
@@ -157,7 +168,7 @@ hover:bg-slate-100"
                   </Button>
 
                   <Button as={Link} to="/register" onClick={closeMenu}>
-                    Get started
+                    Sign up free
                   </Button>
                 </>
               )}

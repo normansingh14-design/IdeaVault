@@ -45,7 +45,7 @@ export default function Register() {
   return (
     <AuthCard
       title="Create your account"
-      subtitle="Join CampusHub in under a minute"
+      subtitle="Join IdeaVault in under a minute"
       footer={
         <>
           Already have an account?{" "}

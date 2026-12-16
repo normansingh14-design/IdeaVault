@@ -1,13 +1,8 @@
-import Card from "../ui/Card";
-export default function FeatureCard({ number, title, description }) {
-return (
-<Card>
-<div className="flex h-10 w-10 items-center justify-center rounded-lg
-bg-brand-100 font-bold text-brand-700">
-{number}
-</div>
-<h3 className="mt-4 text-lg font-semibold text-slate-900">{title}</h3>
-<p className="mt-2 text-slate-600">{description}</p>
-</Card>
-);
+export default function FeatureCard({ title, description }) {
+  return (
+    <article className="min-h-[120px] rounded-[18px] border border-slate-200 bg-white px-5 py-5">
+      <h2 className="text-lg font-bold text-slate-900">{title}</h2>
+      <p className="mt-1 text-base leading-6 text-slate-600">{description}</p>
+    </article>
+  );
 }
