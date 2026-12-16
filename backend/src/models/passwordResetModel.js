@@ -3,7 +3,8 @@ import pool from "../config/db.js";
 
 const MAX_OTP_ATTEMPTS = 5;
 
-export async function createPasswordResetOtpsTable() {
+export async function createPasswordResetOtpsTable()
+ {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS password_reset_otps (
       user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
