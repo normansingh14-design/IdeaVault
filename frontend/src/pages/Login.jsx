@@ -8,7 +8,7 @@ import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateLogin } from "../utils/validators";
 export default function Login() {
-
+  fetch("http://localhost:8000/api/health", { credentials: "include" }).then(r => r.json()).then(console.log).catch(console.error)
   const { login } = useAuth();
   const location = useLocation();
 
@@ -74,14 +74,6 @@ export default function Login() {
           onChange={handleChange}
           error={errors.password}
         />
-        <div className="text-right">
-          <Link
-            to="/forgot-password"
-            className="text-sm font-semibold text-brand-700 hover:text-brand-900"
-          >
-            Forgot password?
-          </Link>
-        </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </Button>

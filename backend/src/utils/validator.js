@@ -35,3 +35,16 @@ export function validateLogin(body) {
   }
   return null;
 }
+export function validateStudent(body) {
+  const { name, course } = body ?? {};
+  if (typeof name !== "string" || typeof course !== "string") {
+    return "Name and course must be text";
+  }
+  if (name.trim().length < 2) {
+    return "Name must be at least 2 characters";
+  }
+  if (course.trim().length < 2) {
+    return "Course must be at least 2 characters";
+  }
+  return null;
+}

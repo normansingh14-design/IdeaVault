@@ -11,15 +11,6 @@ export function validateLogin({ email, password }) {
   }
   return errors;
 }
-export function validateForgotPassword({ email }) {
-  const errors = {};
-  if (!email.trim()) {
-    errors.email = "Email is required";
-  } else if (!EMAIL_REGEX.test(email.trim())) {
-    errors.email = "Enter a valid email address";
-  }
-  return errors;
-}
 export function validateRegister({ name, email, password, confirmPassword }) {
   const errors = {};
   if (name.trim().length < 2) {
@@ -38,5 +29,19 @@ export function validateRegister({ name, email, password, confirmPassword }) {
       errors.confirmPassword = "Passwords do not match";
     }
   }
+  return errors;
+}
+
+export function validateStudent({ name, course }) {
+  const errors = {};
+
+  if (name.trim().length < 2) {
+    errors.name = "Name must be at least 2 characters long";
+  }
+
+  if (course.trim().length < 2) {
+    errors.course = "Course must be at least 2 characters long";
+  }
+
   return errors;
 }
