@@ -12,3 +12,17 @@ export function logoutUser() {
 export function getCurrentUser() {
   return api("/auth/me");
 }
+
+export function requestPasswordReset(email) {
+  return api("/auth/forgot-password", {
+    method: "POST",
+    body: { email },
+  });
+}
+
+export function resetPassword(details) {
+  return api("/auth/reset-password", {
+    method: "POST",
+    body: details,
+  });
+}

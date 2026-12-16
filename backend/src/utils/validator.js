@@ -35,6 +35,35 @@ export function validateLogin(body) {
   }
   return null;
 }
+
+export function validatePasswordResetRequest(body) {
+  const { email } = body ?? {};
+  if (typeof email !== "string" || !EMAIL_REGEX.test(email.trim())) {
+    return "Enter a valid email address";
+  }
+  return null;
+}
+
+export function validatePasswordReset(body) {
+  const { email, otp, password } = body ?? {};
+  if (
+    typeof email !== "string" ||
+    !EMAIL_REGEX.test(email.trim()) ||
+    typeof otp !== "string" ||
+    !/^\d{6}$/.test(otp) ||
+    typeof password !== "string"
+  ) {
+    return "Enter a valid email address, six-digit code and new password";
+  }
+  if (password.length < 8) {
+    return "Password must be at least 8 characters";
+  }
+  if (password.length > 72) {
+    return "Password must be at most 72 characters";
+  }
+  return null;
+}
+
 export function validateStudent(body) {
   const { name, course } = body ?? {};
   if (typeof name !== "string" || typeof course !== "string") {

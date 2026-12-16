@@ -53,6 +53,9 @@ export default function Login() {
         {location.state?.registered && (
           <Alert type="success">Account created. You can log in now.</Alert>
         )}
+        {location.state?.passwordReset && (
+          <Alert type="success">Your password has been updated. You can log in now.</Alert>
+        )}
         <Alert>{serverError}</Alert>
         <Input
           id="email"
@@ -74,6 +77,14 @@ export default function Login() {
           onChange={handleChange}
           error={errors.password}
         />
+        <div className="-mt-2 flex justify-end">
+          <Link
+            to="/forgot-password"
+            className="text-sm font-semibold text-brand-700 hover:text-brand-900"
+          >
+            Forgot password?
+          </Link>
+        </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Logging in..." : "Log in"}
         </Button>
