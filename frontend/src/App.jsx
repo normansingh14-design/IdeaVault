@@ -9,8 +9,10 @@ import { useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
 import ProtectedRoute from "./routes/ProtectedRoute";
-import ForgotPassword from "./pages/ForgotPassword";
-import TermsAndConditions from "./pages/TermsAndConditions";
+import Students from "./pages/Students";
+import RoleRoute from "./routes/RoleRoute";
+import AdminUsers from "./pages/AdminUsers";
+
 export default function App() {
   useEffect(() => {
     api("/health").then(console.log).catch(console.error);
@@ -23,12 +25,14 @@ export default function App() {
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/students" element={<Students />} />
+          <Route element={<RoleRoute roles={["admin"]} />}>
+            <Route path="/admin/users" element={<AdminUsers />} />
+          </Route>
         </Route>
-        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
