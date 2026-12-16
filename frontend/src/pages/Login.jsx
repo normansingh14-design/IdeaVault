@@ -39,7 +39,7 @@ export default function Login() {
   return (
     <AuthCard
       title="Welcome back"
-      subtitle="Log in to your CampusHub account"
+      subtitle="Log in to your IdeaVault account"
       footer={
         <>
           New here?{" "}
