@@ -1,9 +1,71 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  validateIdea,
   validatePasswordReset,
   validatePasswordResetRequest,
 } from "./validator.js";
+
+test("idea validation accepts a complete dashboard idea", () => {
+  assert.equal(
+    validateIdea({
+      title: "Campus Garden",
+      description: "A shared garden for students to grow fresh produce.",
+      category: "Community",
+      skills: ["Gardening", "Planning"],
+      maxMembers: 5,
+      commitment: "Medium",
+    }),
+    null,
+  );
+});
+
+test("idea validation rejects invalid title, skills and team size", () => {
+  assert.match(
+    validateIdea({
+      title: "No",
+      description: "A shared garden for students.",
+      category: "Community",
+      skills: [],
+      maxMembers: 5,
+      commitment: "Medium",
+    }),
+    /Title must be/,
+  );
+  assert.match(
+    validateIdea({
+      title: "Campus Garden",
+      description: "A shared garden for students.",
+      category: "Community",
+      skills: [" "],
+      maxMembers: 5,
+      commitment: "Medium",
+    }),
+    /valid skills/,
+  );
+  assert.match(
+    validateIdea({
+      title: "Campus Garden",
+      description: "A shared garden for students.",
+      category: "Community",
+      skills: [],
+      maxMembers: 0,
+      commitment: "Medium",
+    }),
+    /Team size/,
+  );
+  assert.match(
+    validateIdea({
+      title: "Campus Garden",
+      description: "A shared garden for students.",
+      category: "Community",
+      skills: [],
+      maxMembers: true,
+      commitment: "Medium",
+    }),
+    /Team size/,
+  );
+});
 
 test("password reset request accepts a valid email address", () => {
   assert.equal(
