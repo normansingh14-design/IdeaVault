@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { AppError } from "../utils/AppError.js";
 import {
   createIdea,
   getDashboard,
@@ -7,8 +8,15 @@ import {
 
 const router = Router();
 
+function requireAvatar(req, res, next) {
+  if (req.user.role !== "admin" && !req.user.avatar_url) {
+    throw new AppError("Upload a profile picture first", 403);
+  }
+  next();
+}
+
 router.get("/dashboard", getDashboard);
 router.get("/:id", getIdeaById);
-router.post("/", createIdea);
+router.post("/", requireAvatar, createIdea);
 
 export default router;

@@ -15,7 +15,7 @@ const navigation = [
   { label: "My Teams", to: "/dashboard?view=mine#trending", view: "mine" },
   { label: "Tasks", to: "/students" },
   { label: "Messages", to: "/dashboard#trending" },
-  { label: "Profile", to: "/dashboard#profile" },
+  { label: "Profile", to: "/profile" },
   { label: "Portfolio", to: "/dashboard?view=mine", view: "mine" },
   { label: "Admin Panel", to: "/admin/users" },
 ];

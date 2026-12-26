@@ -9,5 +9,8 @@ export default function ProtectedRoute() {
   if (!user) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
+  if (user.role !== "admin" && !user.avatar_url && location.pathname !== "/profile") {
+    return <Navigate to="/profile" replace />;
+  }
   return <Outlet />;
 }

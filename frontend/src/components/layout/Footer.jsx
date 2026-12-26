@@ -1,4 +1,4 @@
-import Container from "./container";
+import Container from "./Container";
 const year = new Date().getFullYear();
 export default function Footer() {
   return (
