@@ -71,3 +71,15 @@ export async function updateAvatar(id, avatarUrl) {
   );
   return result.rows[0];
 }
+
+export async function updateUser(id, name, role) {
+  const result = await pool.query(
+    `UPDATE users SET name = $1, role = $2 WHERE id = $3 RETURNING ${PUBLIC_COLUMNS}`,
+    [name, role, id],
+  );
+  return result.rows[0];
+}
+
+export async function deleteUser(id) {
+  await pool.query("DELETE FROM users WHERE id = $1", [id]);
+}

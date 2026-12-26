@@ -1,0 +1,29 @@
+{
+  "info": {"name": "IdeaVault", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "base", "value": "http://localhost:8000/api"}],
+  "item": [
+    {"name":"Register","request":{"method":"POST","url":"{{base}}/auth/register","header":[],"body":{"mode":"raw","raw":"{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Test@12345\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Login","request":{"method":"POST","url":"{{base}}/auth/login","header":[],"body":{"mode":"raw","raw":"{\n  \"email\": \"admin@example.com\",\n  \"password\": \"your-password\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Me","request":{"method":"GET","url":"{{base}}/auth/me","header":[]}},
+    {"name":"Logout","request":{"method":"POST","url":"{{base}}/auth/logout","header":[]}},
+    {"name":"Forgot password","request":{"method":"POST","url":"{{base}}/auth/forgot-password","header":[],"body":{"mode":"raw","raw":"{\n  \"email\": \"test@example.com\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Reset password","request":{"method":"POST","url":"{{base}}/auth/reset-password","header":[],"body":{"mode":"raw","raw":"{\n  \"email\": \"test@example.com\",\n  \"otp\": \"123456\",\n  \"password\": \"New@12345\",\n  \"confirmPassword\": \"New@12345\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Get profile","request":{"method":"GET","url":"{{base}}/profile","header":[]}},
+    {"name":"Upload picture","request":{"method":"PUT","url":"{{base}}/profile/avatar","header":[],"body":{"mode":"formdata","formdata":[{"key":"avatar","type":"file","src":[]}]}}},
+    {"name":"Remove picture","request":{"method":"DELETE","url":"{{base}}/profile/avatar","header":[]}},
+    {"name":"Dashboard","request":{"method":"GET","url":"{{base}}/ideas/dashboard","header":[]}},
+    {"name":"Create idea","request":{"method":"POST","url":"{{base}}/ideas","header":[],"body":{"mode":"raw","raw":"{\n  \"title\": \"Test idea\",\n  \"description\": \"A test idea for Postman\",\n  \"category\": \"Web\",\n  \"skills\": [\n    \"React\"\n  ],\n  \"maxMembers\": 5,\n  \"commitment\": \"Medium\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Get idea","request":{"method":"GET","url":"{{base}}/ideas/1","header":[]}},
+    {"name":"Update idea","request":{"method":"PUT","url":"{{base}}/ideas/1","header":[],"body":{"mode":"raw","raw":"{\n  \"title\": \"Test idea\",\n  \"description\": \"A test idea for Postman\",\n  \"category\": \"Web\",\n  \"skills\": [\n    \"React\"\n  ],\n  \"maxMembers\": 5,\n  \"commitment\": \"Medium\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Delete idea","request":{"method":"DELETE","url":"{{base}}/ideas/1","header":[]}},
+    {"name":"List users","request":{"method":"GET","url":"{{base}}/users","header":[]}},
+    {"name":"Create user","request":{"method":"POST","url":"{{base}}/users","header":[],"body":{"mode":"raw","raw":"{\n  \"name\": \"New User\",\n  \"email\": \"new@example.com\",\n  \"password\": \"Test@12345\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Update user","request":{"method":"PATCH","url":"{{base}}/users/2","header":[],"body":{"mode":"raw","raw":"{\n  \"role\": \"teacher\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Delete user","request":{"method":"DELETE","url":"{{base}}/users/2","header":[]}},
+    {"name":"List students","request":{"method":"GET","url":"{{base}}/students","header":[]}},
+    {"name":"Get student","request":{"method":"GET","url":"{{base}}/students/1","header":[]}},
+    {"name":"Create student","request":{"method":"POST","url":"{{base}}/students","header":[],"body":{"mode":"raw","raw":"{\n  \"name\": \"Test\",\n  \"course\": \"BSc\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Update student","request":{"method":"PUT","url":"{{base}}/students/1","header":[],"body":{"mode":"raw","raw":"{\n  \"name\": \"Test\",\n  \"course\": \"BSc\"\n}","options":{"raw":{"language":"json"}}}}},
+    {"name":"Delete student","request":{"method":"DELETE","url":"{{base}}/students/1","header":[]}}
+  ]
+}
