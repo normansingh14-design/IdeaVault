@@ -13,7 +13,7 @@ created_at TIMESTAMP NOT NULL DEFAULT NOW()
 `);
 }
 
-const PUBLIC_COLUMNS = "id, name, email, role, created_at";
+const PUBLIC_COLUMNS = "id, name, email, role, avatar_url, created_at";
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [
     email,
@@ -56,6 +56,18 @@ export async function updateRole(id, role) {
   const result = await pool.query(
     `UPDATE users SET role = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
     [role, id],
+  );
+  return result.rows[0];
+}
+
+export async function addAvatarColumn() {
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url TEXT");
+}
+
+export async function updateAvatar(id, avatarUrl) {
+  const result = await pool.query(
+    `UPDATE users SET avatar_url = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+    [avatarUrl, id],
   );
   return result.rows[0];
 }
