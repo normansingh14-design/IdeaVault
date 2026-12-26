@@ -15,3 +15,11 @@ export function getIdea(id) {
 export function createIdea(idea) {
   return api("/ideas", { method: "POST", body: idea });
 }
+
+export function updateIdea(id, idea) {
+  return api(`/ideas/${id}`, { method: "PUT", body: idea });
+}
+
+export function deleteIdea(id) {
+  return api(`/ideas/${id}`, { method: "DELETE" });
+}

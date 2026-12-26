@@ -1,6 +1,6 @@
 import Button from "../ui/Button";
 
-export default function IdeaDetailsModal({ idea, onClose }) {
+export default function IdeaDetailsModal({ idea, onClose, onEdit, onDelete }) {
   if (!idea) return null;
 
   return (
@@ -56,7 +56,9 @@ export default function IdeaDetailsModal({ idea, onClose }) {
             Commitment <span className="mt-1 block font-semibold text-slate-900">{idea.commitment}</span>
           </p>
         </div>
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex flex-wrap justify-end gap-3">
+          {onEdit && <Button onClick={onEdit} variant="outline">Edit</Button>}
+          {onDelete && <Button onClick={onDelete} variant="danger">Delete</Button>}
           <Button onClick={onClose}>Close details</Button>
         </div>
       </section>

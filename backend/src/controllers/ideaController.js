@@ -45,3 +45,41 @@ export async function createIdea(req, res) {
   });
   res.status(201).json(idea);
 }
+
+async function findEditableIdea(req) {
+  const idea = await Idea.findById(parseId(req.params.id));
+  if (!idea) {
+    throw new AppError("Idea not found", 404);
+  }
+  if (req.user.role !== "admin" && idea.owner_id !== req.userId) {
+    throw new AppError("You can only change your own ideas", 403);
+  }
+  return idea;
+}
+
+export async function updateIdea(req, res) {
+  const idea = await findEditableIdea(req);
+  const error = validateIdea(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+  if (req.body.maxMembers < idea.member_count) {
+    throw new AppError("Team size cannot be below the current member count", 400);
+  }
+
+  const updated = await Idea.update(idea.id, {
+    title: req.body.title.trim(),
+    description: req.body.description.trim(),
+    category: req.body.category.trim(),
+    skills: req.body.skills.map((skill) => skill.trim()),
+    maxMembers: req.body.maxMembers,
+    commitment: req.body.commitment,
+  });
+  res.json(updated);
+}
+
+export async function deleteIdea(req, res) {
+  const idea = await findEditableIdea(req);
+  await Idea.remove(idea.id);
+  res.json({ message: "Idea deleted" });
+}

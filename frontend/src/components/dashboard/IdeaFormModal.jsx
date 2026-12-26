@@ -4,14 +4,14 @@ import Button from "../ui/Button";
 const fieldClass =
   "mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
 
-export default function IdeaFormModal({ onClose, onSubmit, saving }) {
+export default function IdeaFormModal({ idea: initial, onClose, onSubmit, saving }) {
   const [form, setForm] = useState({
-    title: "",
-    description: "",
-    category: "",
-    skills: "",
-    maxMembers: "5",
-    commitment: "Medium",
+    title: initial?.title ?? "",
+    description: initial?.description ?? "",
+    category: initial?.category ?? "",
+    skills: initial?.skills.join(", ") ?? "",
+    maxMembers: String(initial?.max_members ?? 5),
+    commitment: initial?.commitment ?? "Medium",
   });
   const [error, setError] = useState("");
 
@@ -55,7 +55,7 @@ export default function IdeaFormModal({ onClose, onSubmit, saving }) {
           <div>
             <p className="text-sm font-semibold text-brand-600">IDEA VAULT</p>
             <h2 id="create-idea-title" className="mt-1 text-2xl font-bold text-slate-900">
-              Post your idea
+              {initial ? "Edit idea" : "Post your idea"}
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               Share what you want to build and find collaborators.
@@ -136,7 +136,7 @@ export default function IdeaFormModal({ onClose, onSubmit, saving }) {
                 onChange={update}
                 value={form.maxMembers}
               >
-                {[2, 3, 4, 5, 6, 8, 10, 15, 20, 50].map((size) => (
+                {[...new Set([2, 3, 4, 5, 6, 8, 10, 15, 20, 50, Number(form.maxMembers)])].sort((a, b) => a - b).map((size) => (
                   <option key={size} value={size}>
                     Up to {size} members
                   </option>
@@ -165,7 +165,7 @@ export default function IdeaFormModal({ onClose, onSubmit, saving }) {
               Cancel
             </Button>
             <Button disabled={saving} type="submit">
-              {saving ? "Posting..." : "Post idea"}
+              {saving ? "Saving..." : initial ? "Save changes" : "Post idea"}
             </Button>
           </div>
         </form>
