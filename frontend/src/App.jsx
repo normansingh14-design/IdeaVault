@@ -13,6 +13,7 @@ import Students from "./pages/Students";
 import RoleRoute from "./routes/RoleRoute";
 import AdminUsers from "./pages/AdminUsers";
 import ForgotPassword from "./pages/ForgotPassword";
+import Profile from "./pages/Profile";
 
 export default function App() {
   useEffect(() => {
@@ -30,6 +31,7 @@ export default function App() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/students" element={<Students />} />
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin/users" element={<AdminUsers />} />
