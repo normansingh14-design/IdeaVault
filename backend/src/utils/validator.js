@@ -77,3 +77,48 @@ export function validateStudent(body) {
   }
   return null;
 }
+
+export function validateIdea(body) {
+  const { title, description, category, skills, maxMembers, commitment } =
+    body ?? {};
+  if (
+    typeof title !== "string" ||
+    typeof description !== "string" ||
+    typeof category !== "string"
+  ) {
+    return "Title, description and category are required";
+  }
+  if (title.trim().length < 3 || title.trim().length > 120) {
+    return "Title must be between 3 and 120 characters";
+  }
+  if (description.trim().length < 10 || description.trim().length > 2000) {
+    return "Description must be between 10 and 2000 characters";
+  }
+  if (!category.trim() || category.trim().length > 60) {
+    return "Category must be between 1 and 60 characters";
+  }
+  if (
+    !Array.isArray(skills) ||
+    skills.length > 10 ||
+    skills.some(
+      (skill) =>
+        typeof skill !== "string" ||
+        !skill.trim() ||
+        skill.trim().length > 40,
+    )
+  ) {
+    return "Provide up to 10 valid skills";
+  }
+  if (
+    typeof maxMembers !== "number" ||
+    !Number.isInteger(maxMembers) ||
+    maxMembers < 1 ||
+    maxMembers > 50
+  ) {
+    return "Team size must be between 1 and 50";
+  }
+  if (!["Low", "Medium", "High"].includes(commitment)) {
+    return "Choose a valid commitment level";
+  }
+  return null;
+}
