@@ -10,6 +10,8 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js"
 import { protect } from "./src/middleware/authMiddleware.js";
 import cors from "cors";
+import profileRoutes from "./src/routes/profileRoutes.js";
+import { AVATARS_DIR } from "./src/config/paths.js";
 
 const app = express();
 const PORT = 8000;
@@ -46,6 +48,8 @@ app.get("/api/about", (req, res) => {
 app.use("/api/students",protect, studentsRoutes);
 app.use("/api/ideas", protect, ideaRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/profile", protect, profileRoutes);
+app.use("/uploads/avatars", express.static(AVATARS_DIR));
 
 app.use(notFound);
 app.use(errorHandler);
