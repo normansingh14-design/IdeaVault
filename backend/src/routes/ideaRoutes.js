@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { AppError } from "../utils/AppError.js";
 import {
-  createIdea,
+  createIdea, deleteIdea, updateIdea,
   getDashboard,
   getIdeaById,
 } from "../controllers/ideaController.js";
@@ -18,5 +18,7 @@ function requireAvatar(req, res, next) {
 router.get("/dashboard", getDashboard);
 router.get("/:id", getIdeaById);
 router.post("/", requireAvatar, createIdea);
+router.put("/:id", requireAvatar, updateIdea);
+router.delete("/:id", deleteIdea);
 
 export default router;
