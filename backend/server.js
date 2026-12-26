@@ -1,5 +1,6 @@
 import express from "express";
 import studentsRoutes from "./src/routes/studentRoutes.js"
+import ideaRoutes from "./src/routes/ideaRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -43,6 +44,7 @@ app.get("/api/about", (req, res) => {
 });
 
 app.use("/api/students",protect, studentsRoutes);
+app.use("/api/ideas", protect, ideaRoutes);
 app.use("/api/auth", authRoutes);
 
 app.use(notFound);
