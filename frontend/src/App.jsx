@@ -4,7 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import { api } from "./api/Client";
+import { api } from "./api/client";
 import { useEffect } from "react";
 import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
