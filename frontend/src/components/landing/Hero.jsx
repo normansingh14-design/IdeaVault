@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import heroPhoto from "../../assets/hero.jpg";
+import heroPhoto from "../../assets/hero.png";
 import { useAuth } from "../../hooks/useAuth";
 import Container from "../layout/Container";
 import Button from "../ui/Button";
