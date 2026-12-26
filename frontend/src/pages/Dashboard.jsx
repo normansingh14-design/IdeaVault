@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { createIdea, getDashboard, getIdea } from "../api/ideas";
+import { createIdea, deleteIdea, getDashboard, getIdea, updateIdea } from "../api/ideas";
 import Alert from "../components/ui/Alert";
 import Button from "../components/ui/Button";
 import IdeaDetailsModal from "../components/dashboard/IdeaDetailsModal";
@@ -144,6 +144,7 @@ export default function Dashboard() {
   const [showIdeaForm, setShowIdeaForm] = useState(false);
   const [savingIdea, setSavingIdea] = useState(false);
   const [selectedIdea, setSelectedIdea] = useState(null);
+  const [editingIdea, setEditingIdea] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
@@ -198,6 +199,31 @@ export default function Dashboard() {
     } finally {
       setSavingIdea(false);
     }
+  }
+
+  const canManage =
+    selectedIdea && (user.role === "admin" || selectedIdea.owner_id === user.id);
+
+  async function saveChanges(idea) {
+    setSavingIdea(true);
+    try {
+      await updateIdea(editingIdea.id, idea);
+      setEditingIdea(null);
+      setRefreshVersion((version) => version + 1);
+    } finally {
+      setSavingIdea(false);
+    }
+  }
+
+  async function removeIdea() {
+    if (!window.confirm(`Delete "${selectedIdea.title}"?`)) return;
+    try {
+      await deleteIdea(selectedIdea.id);
+      setRefreshVersion((version) => version + 1);
+    } catch (deleteError) {
+      setDetailError(deleteError.message);
+    }
+    setSelectedIdea(null);
   }
 
   async function openIdea(id) {
@@ -371,6 +397,14 @@ export default function Dashboard() {
         </main>
       </div>
 
+      {editingIdea && (
+        <IdeaFormModal
+          idea={editingIdea}
+          onClose={() => setEditingIdea(null)}
+          onSubmit={saveChanges}
+          saving={savingIdea}
+        />
+      )}
       {showIdeaForm && (
         <IdeaFormModal
           onClose={() => setShowIdeaForm(false)}
@@ -379,7 +413,19 @@ export default function Dashboard() {
         />
       )}
       {selectedIdea && (
-        <IdeaDetailsModal idea={selectedIdea} onClose={() => setSelectedIdea(null)} />
+        <IdeaDetailsModal
+          idea={selectedIdea}
+          onClose={() => setSelectedIdea(null)}
+          onDelete={canManage ? removeIdea : undefined}
+          onEdit={
+            canManage
+              ? () => {
+                  setEditingIdea(selectedIdea);
+                  setSelectedIdea(null);
+                }
+              : undefined
+          }
+        />
       )}
     </div>
   );
