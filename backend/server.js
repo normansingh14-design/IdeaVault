@@ -8,8 +8,9 @@ import { ensureDatabase, testConnection } from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js"
-import { protect } from "./src/middleware/authMiddleware.js";
+import { authorize, protect } from "./src/middleware/authMiddleware.js";
 import cors from "cors";
+import userRoutes from "./src/routes/userRoutes.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
 import { AVATARS_DIR } from "./src/config/paths.js";
 
@@ -48,6 +49,7 @@ app.get("/api/about", (req, res) => {
 app.use("/api/students",protect, studentsRoutes);
 app.use("/api/ideas", protect, ideaRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/users", protect, authorize("admin"), userRoutes);
 app.use("/api/profile", protect, profileRoutes);
 app.use("/uploads/avatars", express.static(AVATARS_DIR));
 
