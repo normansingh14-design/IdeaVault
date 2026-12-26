@@ -192,3 +192,19 @@ export async function getDashboardStats(userId) {
     level: Math.max(1, Math.floor(xp / 100)),
   };
 }
+
+export async function update(id, { title, description, category, skills, maxMembers, commitment }) {
+  const result = await pool.query(
+    `UPDATE ideas
+     SET title = $1, description = $2, category = $3, skills = $4,
+         max_members = $5, commitment = $6
+     WHERE id = $7
+     RETURNING *`,
+    [title, description, category, skills, maxMembers, commitment, id],
+  );
+  return result.rows[0];
+}
+
+export async function remove(id) {
+  await pool.query("DELETE FROM ideas WHERE id = $1", [id]);
+}
